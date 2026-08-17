@@ -30,10 +30,19 @@ class SkillTests(unittest.TestCase):
             payload = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
             return result, payload
 
-    def test_trigger_metadata_mentions_required_artifacts_and_domains(self) -> None:
+    def test_trigger_metadata_is_universal_and_requirements_led(self) -> None:
         frontmatter = (SKILL / "SKILL.md").read_text(encoding="utf-8").lower().split("---", 2)[1]
-        for phrase in ("schematic pdf", "netlist", "datasheet", "connectivity", "cadence", "rf", "microwave"):
+        for phrase in ("any electronic schematic", "schematic pdf", "netlist", "datasheet", "connectivity",
+                       "cadence", "intended use", "operating conditions", "requirements", "acceptance criteria",
+                       "analog", "digital", "power", "rf/microwave"):
             self.assertIn(phrase, frontmatter)
+
+    def test_domain_checks_are_routed_by_project_use(self) -> None:
+        skill_text = (SKILL / "SKILL.md").read_text(encoding="utf-8").lower()
+        checklist = (SKILL / "references" / "category-checklists.md").read_text(encoding="utf-8").lower()
+        self.assertIn("do not make any one domain the default scope", skill_text)
+        self.assertIn("requirement-missing", skill_text)
+        self.assertIn("rf/microwave is one optional domain", checklist)
 
     def test_matching_revision_connectivity_and_identity(self) -> None:
         result, payload = self.run_parser()

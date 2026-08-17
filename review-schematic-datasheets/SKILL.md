@@ -1,6 +1,6 @@
 ---
 name: review-schematic-datasheets
-description: Review an electrical, mixed-signal, RF, or microwave schematic PDF together with its netlist, including Cadence Capture/OrCAD PST exports, and optionally a BOM, assembly variants, requirements, prior revisions, and datasheets. Use when a user asks to verify connectivity, identify exact device part numbers, find authoritative manufacturer documentation, detect design issues, optimize a circuit, cross-check PDF/netlist/BOM consistency, or produce an evidence-backed S1-S4 review report. Covers power, FPGA, MCU, memory, clock, transceiver, ADC, DAC, op-amp, protection, high-speed differential, RF injection/monitor paths, and cross-board interfaces.
+description: Review any electronic schematic PDF together with its corresponding netlist, including Cadence Capture/OrCAD PST exports, and optionally a BOM, assembly variants, project requirements, prior revisions, and datasheets. Use for analog, digital, power, embedded, control, sensing, communication, high-speed, mixed-signal, RF/microwave, or other circuit projects when a user asks to verify connectivity, identify exact device part numbers, find authoritative manufacturer documentation, detect design issues, optimize a circuit, cross-check PDF/netlist/BOM consistency, or produce an evidence-backed S1-S4 report. Establish the project's intended use, operating conditions, requirements, and acceptance criteria before selecting applicable checks.
 ---
 
 # Review Schematic Datasheets
@@ -9,15 +9,18 @@ Perform an evidence-led review. Do not edit the schematic, PCB, netlist, or BOM.
 
 ## 1. Establish the review contract
 
-Require a schematic PDF and a corresponding netlist. Accept optional BOM, design requirements, assembly/variant table, existing official datasheets, prior review, previous analysis JSON, PCB/library evidence, simulations, and measurements.
+Require a schematic PDF and a corresponding netlist. Accept optional BOM, project purpose and requirements, assembly/variant table, existing official datasheets, prior review, previous analysis JSON, PCB/library evidence, simulations, and measurements.
 
 Before reaching design conclusions:
 
 1. Inventory each input with filename, SHA-256, revision, export date, and declared design name.
 2. Render and visually inspect every PDF page. Text extraction is only an aid.
-3. Identify the intended build variant, fitted/DNP state, operating modes, board interconnections, and applicable requirements.
-4. Apply the artifact consistency gate in [references/review-gates.md](references/review-gates.md).
-5. Treat a mismatch as a blocked review. Treat an unknown revision as a documented limitation, not a match.
+3. Establish the project's intended use and system role; normal, startup, shutdown, maintenance, and credible fault states; input/output ranges, loads, rails, interfaces, and companion systems; environmental, safety, regulatory, reliability, production, and service constraints; and acceptance or verification criteria.
+4. Identify the intended build variant, fitted/DNP state, firmware/configuration assumptions, operating modes, board interconnections, and applicable requirements.
+5. Apply the intended-use and artifact-consistency gates in [references/review-gates.md](references/review-gates.md).
+6. Treat a mismatch as a blocked review. Treat an unknown revision as a documented limitation, not a match.
+
+If purpose, operating conditions, or acceptance criteria are missing, ask targeted questions and classify affected pass/fail conclusions as `requirement-missing`. Continue only with conclusions that do not depend on the missing information. Never claim that the design is fit for its intended use while the intended use is undefined.
 
 Do not infer that files are from the same design merely because their names are similar. A matching reference set strengthens provenance but does not prove revision identity.
 
@@ -50,9 +53,9 @@ Never directly apply documents for a similar device or family member. If officia
 
 ## 4. Review by applicable category
 
-Read [references/category-checklists.md](references/category-checklists.md). For RF, microwave, high-power injection, monitoring, or nanosecond-envelope/pulse work, also read [references/rf-microwave-checklist.md](references/rf-microwave-checklist.md).
+Read [references/category-checklists.md](references/category-checklists.md). Use the submitted project's purpose, operating states, interfaces, environment, and acceptance criteria to select applicable categories. Do not make any one domain the default scope.
 
-At minimum assess power, decoupling, reset, boot configuration, clocks, interface levels, differential signals, termination, protection, unused pins, NC pins, power sequencing, derating, assembly variants, and cross-board dependencies.
+Always perform the global baseline checks for artifact consistency, exact part identity, power/ground completeness, protection, unused/NC pins, derating, assembly variants, and cross-board assumptions. Then apply only the category checks present in or required by the design, such as power conversion, embedded/digital, analog/sensing/control, memory, clocks, wired/wireless interfaces, isolation/safety, high-speed, or RF/microwave. For RF, microwave, high-power injection, monitoring, or nanosecond-envelope/pulse projects, also read [references/rf-microwave-checklist.md](references/rf-microwave-checklist.md).
 
 For every candidate issue:
 
@@ -64,7 +67,7 @@ For every candidate issue:
 6. Separate schematic-confirmable facts from layout, simulation, measurement, and requirement dependencies.
 7. State what evidence would confirm, falsify, or close the finding.
 
-Do not claim RF performance, signal integrity, thermal margin, footprint correctness, or system-level compatibility from schematic connectivity alone.
+Do not claim fitness for intended use, safety or regulatory compliance, RF performance, signal integrity, thermal margin, EMC performance, footprint correctness, or system-level compatibility from schematic connectivity alone.
 
 ## 5. Classify findings independently
 
@@ -94,11 +97,12 @@ Review every changed MPN, footprint, reference, net, and pin connection. A delta
 
 ## 7. Report and final checks
 
-Copy [assets/review-report-template.md](assets/review-report-template.md). Every issue must include issue ID, severity, PDF page, reference/pin, net, affected variant, description, official evidence, consequence, recommendation, confidence, disposition, verification class, source URL/document version, and closure criteria.
+Copy [assets/review-report-template.md](assets/review-report-template.md). Every issue must include issue ID, severity, PDF page, reference/pin, net, affected variant, relevant purpose/requirement/acceptance criterion, description, official evidence, consequence, recommendation, confidence, disposition, verification class, source URL/document version, and closure criteria.
 
 Before delivery verify:
 
 - artifact consistency and parser warnings are explicit;
+- intended use, operating conditions, applicable requirements, and acceptance criteria are explicit, or their absence is reported as `requirement-missing`;
 - all PDF connectivity claims are confirmed by the netlist;
 - every normative citation matches exact manufacturer, MPN, package, pin count, document revision, and date;
 - citations identify a section/table/figure/formula/page, not only a URL;

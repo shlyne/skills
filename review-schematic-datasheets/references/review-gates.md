@@ -2,6 +2,18 @@
 
 Apply these gates before assigning electrical findings.
 
+## Intended use and requirements
+
+| Check | Pass condition | If not satisfied |
+|---|---|---|
+| Project purpose and system role | Intended product, user scenario, and circuit role are explicit | Do not claim fitness for purpose; ask a targeted question |
+| Operating states | Normal, startup, shutdown, maintenance, and credible fault states are identified as applicable | Mark state-dependent conclusions `requirement-missing` |
+| Electrical envelope | Input/output ranges, rails, tolerances, loads, interfaces, and companion systems are declared | Show assumptions; do not choose a pass/fail threshold silently |
+| Environment and obligations | Temperature, humidity, altitude, EMC, isolation/safety, regulatory, reliability, lifecycle, and service constraints are declared as applicable | Limit the review to supplied conditions and list missing obligations |
+| Acceptance criteria | Functional, electrical, production-test, simulation, or measurement thresholds are defined | Record the missing criterion and the evidence needed to close it |
+
+Use these answers to route the category checklist. A category is applicable because the design contains it or the project purpose requires it—not because it is a default domain of this Skill.
+
 ## Artifact consistency
 
 | Check | Pass condition | If not satisfied |
@@ -22,7 +34,7 @@ A matching filename, title, or reference set alone does not prove a common revis
 | `schematic-confirmable` | Pin/net topology, explicit values, exact-device requirements, arithmetic using declared conditions |
 | `layout-dependent` | Placement, return path, creepage, coupling, controlled impedance, footprint geometry/orientation |
 | `simulation-dependent` | Stability, transient stress, timing margin, RF response under a declared model |
-| `measurement-dependent` | S-parameters, eye/BER, absolute RF isolation, actual pulse peak, thermal result |
+| `measurement-dependent` | S-parameters, eye/BER, EMC result, actual transient peak, thermal result, or other physical performance |
 | `requirement-missing` | Pass/fail cannot be selected before the operating or acceptance requirement is supplied |
 
 One issue can have more than one class. Never convert a measurement-dependent claim into `schematic-confirmable` merely because a plausible ideal formula exists.

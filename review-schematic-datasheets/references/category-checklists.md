@@ -1,6 +1,15 @@
 # Circuit review checklists
 
-Apply only relevant rows after the artifact, exact-part, assembly-variant, and cross-board gates pass. Trace every check through the netlist and cite applicable official evidence. A schematic check cannot prove a layout-, simulation-, or measurement-dependent property.
+Apply only relevant rows after the intended-use, artifact, exact-part, assembly-variant, and cross-board gates pass. Trace every check through the netlist and cite applicable official evidence. A schematic check cannot prove a layout-, simulation-, or measurement-dependent property.
+
+## Intended-use routing
+
+- Record the product/system purpose, the circuit's role, target users or loads, and the consequences of loss, degradation, or unintended operation.
+- Record normal, startup, shutdown, standby, maintenance, programming, transport, and credible fault states where applicable.
+- Record electrical input/output envelopes, power sources, loads, external interfaces, companion boards, firmware assumptions, and assembly variants.
+- Record environmental, EMC, isolation/safety, regulatory, reliability, manufacturing-test, calibration, service, and lifecycle constraints where applicable.
+- Convert requirements into explicit acceptance criteria. If a required threshold is absent, classify the affected conclusion as `requirement-missing` instead of inventing a limit.
+- Select the sections below from the actual design and its intended use. RF/microwave is one optional domain, not the default scope.
 
 ## Assembly variants and cross-board interfaces
 
@@ -53,6 +62,20 @@ Apply only relevant rows after the artifact, exact-part, assembly-variant, and c
 - Check op-amp input/output range, rail headroom, GBW, slew rate, noise, bias/current errors, capacitive-load stability, feedback stability, and shutdown state.
 - Check ADC driver settling and kickback; check DAC output compliance, load, glitch, and power-on value.
 - Recalculate gain, offset, cutoff, bias, and tolerance using cited formulas.
+
+## Sensors, control, and actuators
+
+- Check sensor supply, excitation, bridge/reference topology, range, sensitivity, accuracy, drift, calibration, warm-up, diagnostics, and fault detection.
+- Check actuator voltage/current/energy, startup or stall conditions, inductive flyback, recirculation, braking, safe state, interlocks, and emergency behavior.
+- Check control-loop polarity, saturation, rate limits, watchdog behavior, fail-safe defaults, feedback plausibility, and response-time requirements.
+- Check analog and digital filtering against the bandwidth and latency required by the project use case.
+
+## Isolation, safety, EMC, and environment
+
+- Check isolation working/peak voltage, insulation class, creepage/clearance assumptions, barrier component ratings, and reinforced/basic requirements against the applicable standard and environment.
+- Check protective earth, chassis/shield strategy, touch-current or leakage paths, fusing, overtemperature protection, and single-fault behavior where applicable.
+- Check conducted/radiated emissions and immunity interfaces, filters, surge/EFT/ESD paths, cable entry protection, and return paths; classify layout and compliance-test claims correctly.
+- Check temperature, humidity, altitude, vibration, contamination, lifetime, mission profile, and component qualification/derating against declared requirements.
 
 ## Final global pass
 
