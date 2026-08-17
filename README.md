@@ -1,14 +1,16 @@
 # review-schematic-datasheets
 
-Codex Skill for evidence-led review of schematic PDFs, connectivity netlists, BOMs, exact manufacturer documents, and applicable RF/microwave verification evidence.
+Codex Skill for evidence-led review of any electronic schematic PDF together with its connectivity netlist, BOM, project requirements, exact manufacturer documents, and applicable verification evidence.
 
 ## Capabilities
 
 - Cross-checks PDF, netlist, BOM, revision, reference set, and exact-part identity.
+- Starts from the project's intended use, operating states, environment, requirements, and acceptance criteria.
 - Accepts KiCad XML and normalized CSV/TSV connectivity.
 - Integrates with `cadence-schematic-parser` through `cadence_connections.csv` and `cadence_design.json`.
 - Keeps confirmed errors separate from questions and missing authoritative evidence.
-- Adds assembly-variant, cross-board, layout/simulation/measurement, and RF/microwave review gates.
+- Selects relevant checks for analog, digital, power, embedded, control, sensing, communications, high-speed, mixed-signal, RF/microwave, and other electronic designs.
+- Adds assembly-variant, cross-board, requirement, layout, simulation, and measurement review gates.
 - Produces S1–S4 findings with exact document citations and closure criteria.
 - Compares two analysis releases at component, identity, net, and physical-pin level.
 
@@ -38,8 +40,8 @@ python C:\Users\lenovo\.codex\skills\.system\skill-creator\scripts\quick_validat
 
 Copy the `review-schematic-datasheets` directory into the active Codex skills directory, then restart or reopen the Codex session. Keep `cadence-schematic-parser` installed when reviewing Cadence PST exports.
 
-The Chinese Word guide in `docs/` covers preparation, triggering, execution, report interpretation, Cadence/RF paths, exception handling, and a presentation-ready demo script.
+The Chinese Word guide in `docs/` covers preparation, triggering, intended-use scoping, execution, report interpretation, optional Cadence/RF paths, exception handling, and a presentation-ready demo script.
 
 ## Safety and scope
 
-The Skill does not modify source schematics. It does not guess incomplete part numbers, substitute unofficial mirrors for missing manufacturer documents, or claim layout/RF/measurement performance from schematic connectivity alone.
+The Skill does not modify source schematics. It does not guess incomplete part numbers, substitute unofficial mirrors for missing manufacturer documents, or claim fitness for purpose, safety, layout, RF, thermal, EMC, or measurement performance from schematic connectivity alone.
