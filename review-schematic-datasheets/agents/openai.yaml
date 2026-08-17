@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Schematic Datasheets"
+  short_description: "Evidence-led schematic, Cadence, and RF design review"
+  default_prompt: "Use $review-schematic-datasheets to cross-check my schematic PDF, netlist, BOM, and exact official device documents, then produce an S1-S4 evidence-backed review."

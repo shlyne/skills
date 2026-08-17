@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.validation-deps/
+qa/
+dist/
+build/
+analysis.json
+delta.json
